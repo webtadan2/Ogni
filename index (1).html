@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЖК «Огни» — квартиры в Бресте | планировки, рассрочка 0%, двор без машин</title>
+  <meta name="description" content="Жилой квартал «Огни» в Бресте: 72 квартиры, интерактивный 3D-дом, планировки с дверями, каталог с фильтрами, рассрочка 0% и двор без машин. Демонстрационный сайт.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='3' fill='%23202D2A'/%3E%3Crect x='7' y='7' width='10' height='10' rx='1' fill='%23CFB17E'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="#hero" aria-label="ЖК «Огни» — на главную">
+        <svg class="logo__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+          <rect x="7" y="7" width="10" height="10" rx="1" fill="#CFB17E"/>
+        </svg>
+        <span class="logo__text">Огни</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Разделы сайта">
+        <a class="nav__link" href="#plans">Планировки</a>
+        <a class="nav__link" href="#catalog">Каталог</a>
+        <a class="nav__link" href="#yard">Двор</a>
+        <a class="nav__link" href="#progress">Стройка</a>
+        <a class="nav__link" href="#installment">Рассрочка</a>
+        <a class="nav__link" href="#contacts">Контакты</a>
+      </nav>
+      <a class="btn btn--accent header__cta" href="#request">Записаться</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ Первый экран ============ -->
+    <div class="hero-wrap">
+    <section class="hero" id="hero">
+      <div class="hero__intro">
+        <h1 class="hero__title">Выберите окно, в&nbsp;котором загорится ваш свет</h1>
+        <p class="hero__lede">
+          Девять этажей, 72 квартиры. Горящее окно — квартира свободна,
+          тёмное — уже продана. Нажмите на окно, чтобы закрепить карточку.
+        </p>
+
+        <div class="filter" role="group" aria-label="Фильтр по числу комнат">
+          <button class="filter__btn is-active" type="button" data-rooms="all" aria-pressed="true">Все</button>
+          <button class="filter__btn" type="button" data-rooms="1" aria-pressed="false">1 комната</button>
+          <button class="filter__btn" type="button" data-rooms="2" aria-pressed="false">2 комнаты</button>
+          <button class="filter__btn" type="button" data-rooms="3" aria-pressed="false">3 комнаты</button>
+        </div>
+
+        <div class="card" id="card" aria-live="polite">
+          <p class="card__placeholder" id="card-placeholder">
+            Наведите курсор на окно или выберите его с клавиатуры — здесь появится карточка квартиры.
+          </p>
+          <div class="card__body" id="card-body">
+            <div class="card__top">
+              <h2 class="card__title" id="card-title">Квартира</h2>
+              <button class="card__close" id="card-close" type="button" aria-label="Закрыть карточку">×</button>
+            </div>
+            <dl class="card__specs">
+              <div class="card__spec">
+                <dt>Этаж</dt>
+                <dd id="card-floor">—</dd>
+              </div>
+              <div class="card__spec">
+                <dt>Комнат</dt>
+                <dd id="card-rooms">—</dd>
+              </div>
+              <div class="card__spec">
+                <dt>Площадь</dt>
+                <dd id="card-area">—</dd>
+              </div>
+            </dl>
+            <p class="card__status" id="card-status">—</p>
+            <p class="card__hint" id="card-hint">Нажмите на окно, чтобы закрепить карточку</p>
+          </div>
+        </div>
+
+        <ul class="legend">
+          <li class="legend__item"><span class="legend__dot legend__dot--lit" aria-hidden="true"></span>Свободна</li>
+          <li class="legend__item"><span class="legend__dot legend__dot--dark" aria-hidden="true"></span>Продана</li>
+        </ul>
+
+        <ul class="stats" id="stats">
+          <li class="stats__item"><span class="stats__num" data-count="72">72</span><span class="stats__label">квартиры</span></li>
+          <li class="stats__item"><span class="stats__num" id="stat-free" data-count="45">45</span><span class="stats__label">свободны</span></li>
+          <li class="stats__item"><span class="stats__num" data-count="9">9</span><span class="stats__label">этажей</span></li>
+        </ul>
+      </div>
+
+      <figure class="hero__house">
+        <div class="scene-modes" id="scene-modes" role="group" aria-label="Время суток в 3D-сцене" hidden>
+          <button class="scene-modes__btn" type="button" data-mode="day" aria-pressed="false">День</button>
+          <button class="scene-modes__btn is-active" type="button" data-mode="sunset" aria-pressed="true">Закат</button>
+          <button class="scene-modes__btn" type="button" data-mode="night" aria-pressed="false">Ночь</button>
+        </div>
+        <div id="scene3d" class="hero__scene" tabindex="0" role="group" hidden
+             aria-label="3D-сцена дома. Перетаскивайте мышью или пальцем по горизонтали, чтобы повернуть. Стрелки — выбор окна, Enter — закрепить квартиру, Esc — открепить."></div>
+        <div class="scene-actions" id="scene-actions" hidden>
+          <p class="scene-actions__title" id="scene-actions-title">Квартира</p>
+          <div class="scene-actions__btns">
+            <button class="btn btn--light btn--sm" id="scene-action-plan" type="button">Смотреть планировку</button>
+            <button class="btn btn--accent btn--sm" id="scene-action-request" type="button">Записаться</button>
+          </div>
+        </div>
+        <svg id="house" role="group" aria-label="Вечерний двор: фасад дома, 9 этажей по 8 окон, каждое окно — квартира"></svg>
+        <p class="hero__scene-hint" id="scene-hint" hidden>
+          Перетаскивайте, чтобы повернуть · стрелки — выбор окна, Enter — закрепить
+        </p>
+        <figcaption class="hero__caption">Данные демонстрационные</figcaption>
+      </figure>
+    </section>
+    </div>
+
+    <!-- ============ Планировки ============ -->
+    <section class="section section--deep" id="plans">
+      <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,60 480,0 720,26 C960,52 1200,6 1440,30 L1440,0 L0,0 Z" fill="#202D2A"/></svg>
+      <div class="section__inner">
+        <p class="section__eyebrow">01 · Планировки</p>
+        <h2 class="section__title">План этажа начинается с вашей жизни</h2>
+        <div class="plans__layout">
+          <div class="plans__side">
+            <div class="tabs" role="tablist" aria-label="Число комнат">
+              <button class="tabs__tab is-active" role="tab" id="plan-tab-1" type="button"
+                      aria-selected="true" aria-controls="plan-panel" data-rooms="1">1</button>
+              <button class="tabs__tab" role="tab" id="plan-tab-2" type="button"
+                      aria-selected="false" aria-controls="plan-panel" data-rooms="2" tabindex="-1">2</button>
+              <button class="tabs__tab" role="tab" id="plan-tab-3" type="button"
+                      aria-selected="false" aria-controls="plan-panel" data-rooms="3" tabindex="-1">3</button>
+            </div>
+            <p class="plans__summary" id="plan-summary">—</p>
+            <p class="plans__desc" id="plan-desc">—</p>
+            <button class="btn btn--light" id="plan-show-windows" type="button">Показать такие окна</button>
+            <p class="section__note">Площади и мебель демонстрационные</p>
+          </div>
+          <div class="plans__sheet" id="plan-panel" role="tabpanel" aria-labelledby="plan-tab-1" tabindex="0">
+            <svg id="plan-svg" role="img" aria-label="Планировка квартиры"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Каталог квартир ============ -->
+    <section class="section section--light" id="catalog">
+      <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,60 480,0 720,26 C960,52 1200,6 1440,30 L1440,0 L0,0 Z" fill="#98ABA6"/></svg>
+      <div class="section__inner">
+        <p class="section__eyebrow section__eyebrow--dark">02 · Каталог</p>
+        <h2 class="section__title">Все 72 квартиры — с фильтрами и сравнением</h2>
+        <div class="catalog__toolbar">
+          <label class="catalog__field">Этаж
+            <select id="cat-floor">
+              <option value="all">Любой</option>
+              <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+              <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+              <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+            </select>
+          </label>
+          <label class="catalog__field">Комнаты
+            <select id="cat-rooms">
+              <option value="all">Любые</option>
+              <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            </select>
+          </label>
+          <label class="catalog__field">Площадь
+            <select id="cat-area">
+              <option value="all">Любая</option>
+              <option value="s">до 45 м²</option>
+              <option value="m">45–65 м²</option>
+              <option value="l">от 65 м²</option>
+            </select>
+          </label>
+          <label class="catalog__field">Сортировка
+            <select id="cat-sort">
+              <option value="num">По номеру</option>
+              <option value="price-asc">Цена ↑</option>
+              <option value="price-desc">Цена ↓</option>
+              <option value="area-asc">Площадь ↑</option>
+              <option value="area-desc">Площадь ↓</option>
+              <option value="floor-asc">Этаж ↑</option>
+              <option value="floor-desc">Этаж ↓</option>
+            </select>
+          </label>
+          <button class="chip" id="cat-fav" type="button" aria-pressed="false">♥ Избранное <span id="cat-fav-count">0</span></button>
+          <button class="chip chip--ghost" id="cat-reset" type="button">Сбросить</button>
+        </div>
+        <p class="catalog__meta"><span id="catalog-count">—</span> · цены демонстрационные</p>
+        <div class="catalog__list" id="catalog-list"></div>
+        <button class="btn cat-more" id="cat-more" type="button" aria-expanded="false" aria-controls="catalog-list">Показать все квартиры</button>
+        <div class="catalog__compare" id="catalog-compare" hidden>
+          <div class="catalog__compare-head">
+            <h3>Сравнение квартир</h3>
+            <button class="chip chip--ghost" id="compare-close" type="button">Закрыть</button>
+          </div>
+          <div class="catalog__compare-scroll">
+            <table class="catalog__compare-table" id="compare-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Двор и район ============ -->
+    <section class="section section--light" id="yard">
+      <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,60 480,0 720,26 C960,52 1200,6 1440,30 L1440,0 L0,0 Z" fill="#F5F7F6"/></svg>
+      <div class="section__inner">
+        <p class="section__eyebrow section__eyebrow--dark">03 · Двор и район</p>
+        <h2 class="section__title">Всё важное — в четырёх минутах пешком</h2>
+        <div class="yard__layout">
+          <figure class="yard__map">
+            <svg id="yard-svg" role="group" aria-label="Схема двора сверху: дом, площадка, парковка, школа и остановка"></svg>
+            <figcaption class="section__note section__note--dark">Схема, расстояния и адреса демонстрационные</figcaption>
+          </figure>
+          <div class="yard__side">
+            <ul class="yard__list" id="yard-list"></ul>
+            <div class="yard__detail" id="yard-detail" aria-live="polite">
+              <p class="yard__detail-title" id="yard-detail-title">Выберите точку на схеме</p>
+              <p class="yard__detail-text" id="yard-detail-text">Наведите курсор или нажмите на точку — расскажем, что там находится.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Ход стройки ============ -->
+    <section class="section section--dark" id="progress">
+      <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,60 480,0 720,26 C960,52 1200,6 1440,30 L1440,0 L0,0 Z" fill="#E7EFEA"/></svg>
+      <div class="section__inner">
+        <p class="section__eyebrow">04 · Ход стройки</p>
+        <h2 class="section__title">Дом растёт этаж за этажом</h2>
+        <div class="progress__layout">
+          <div class="progress__controls">
+            <p class="progress__counter"><span id="progress-count">9</span> / 9 этажей</p>
+            <label class="progress__label" for="progress-range">Месяц строительства</label>
+            <input class="progress__range" type="range" id="progress-range"
+                   min="0" max="9" step="1" value="9" aria-describedby="progress-status">
+            <div class="progress__months" id="progress-months" role="group" aria-label="Выбор месяца"></div>
+            <p class="progress__status" id="progress-status" aria-live="polite">—</p>
+            <p class="section__note">Сроки и график демонстрационные</p>
+          </div>
+          <figure class="progress__figure">
+            <svg id="progress-svg" role="img" aria-label="Схема строящегося дома: построенные этажи"></svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Преимущества ============ -->
+    <section class="section section--deep" id="advantages">
+      <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,60 480,0 720,26 C960,52 1200,6 1440,30 L1440,0 L0,0 Z" fill="#D0B380"/></svg>
+      <div class="section__inner">
+        <p class="section__eyebrow">05 · Преимущества</p>
+        <h2 class="section__title">Почему «Огни»</h2>
+        <div class="adv__grid">
+          <article class="adv__item">
+            <svg class="adv__icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#619175" stroke-width="2.5"/><path d="M10 17l4 4 8-9" fill="none" stroke="#619175" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Двор без машин</h3>
+            <p>Парковка вынесена на периметр, внутри — дорожки, клумбы, фонтан и площадка.</p>
+          </article>
+          <article class="adv__item adv__item--shift">
+            <svg class="adv__icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V12l10-6 10 6v14" fill="none" stroke="#CFB17E" stroke-width="2.5" stroke-linejoin="round"/><rect x="13" y="18" width="6" height="8" fill="#CFB17E"/></svg>
+            <h3>Школа и остановка рядом</h3>
+            <p>7 минут до школы, 4 минуты до остановки — без перехода через дорогу.</p>
+          </article>
+          <article class="adv__item">
+            <svg class="adv__icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="8" width="22" height="16" rx="3" fill="none" stroke="#CEB07C" stroke-width="2.5"/><path d="M5 14h22" stroke="#CEB07C" stroke-width="2.5"/><circle cx="10" cy="19" r="2" fill="#CEB07C"/></svg>
+            <h3>Рассрочка 0%</h3>
+            <p>Первый взнос от 10%, срок до 60 месяцев, без банка и переплат.</p>
+          </article>
+          <article class="adv__item adv__item--shift">
+            <svg class="adv__icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="5" width="18" height="22" rx="2" fill="none" stroke="#D0B380" stroke-width="2.5"/><path d="M7 12h18M7 19h18M16 5v22" stroke="#D0B380" stroke-width="2"/></svg>
+            <h3>Тёплый фасад</h3>
+            <p>Кремовая штукатурка и терракотовый кирпич, лоджии с остеклением.</p>
+          </article>
+          <article class="adv__item">
+            <svg class="adv__icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#CFB17E"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3" stroke="#CFB17E" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <h3>Светлые квартиры</h3>
+            <p>Окна на две стороны в угловых секциях, потолки 3 метра.</p>
+          </article>
+        </div>
+        <p class="section__note">Описание преимуществ демонстрационное</p>
+      </div>
+    </section>
+
+    <!-- ============ Рассрочка ============ -->
+    <section class="section section--light" id="installment">
+      <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,60 480,0 720,26 C960,52 1200,6 1440,30 L1440,0 L0,0 Z" fill="#1A2523"/></svg>
+      <div class="section__inner">
+        <p class="section__eyebrow section__eyebrow--dark">06 · Рассрочка</p>
+        <h2 class="section__title">Без банка и процентов</h2>
+        <div class="calc__layout">
+          <div class="calc__sliders">
+            <div class="calc__field">
+              <label for="calc-cost">Стоимость квартиры</label>
+              <output id="calc-cost-out" for="calc-cost">—</output>
+              <input type="range" id="calc-cost" min="40000" max="220000" step="1000" value="95000">
+            </div>
+            <div class="calc__field">
+              <label for="calc-down">Первый взнос</label>
+              <output id="calc-down-out" for="calc-down">—</output>
+              <input type="range" id="calc-down" min="10" max="90" step="5" value="30">
+            </div>
+            <div class="calc__field">
+              <label for="calc-term">Срок рассрочки</label>
+              <output id="calc-term-out" for="calc-term">—</output>
+              <input type="range" id="calc-term" min="6" max="60" step="6" value="24">
+            </div>
+            <p class="section__note section__note--dark">
+              0% годовых — рассрочка от застройщика. Цены и условия демонстрационные.
+            </p>
+          </div>
+          <div class="calc__result">
+            <p class="calc__result-label">Ежемесячный платёж</p>
+            <p class="calc__payment"><span id="calc-monthly">—</span> <span class="calc__currency">BYN/мес</span></p>
+            <dl class="calc__breakdown">
+              <div><dt>Первый взнос</dt><dd id="calc-down-sum">—</dd></div>
+              <div><dt>Остаток к рассрочке</dt><dd id="calc-rest">—</dd></div>
+              <div><dt>Переплата</dt><dd>0 BYN</dd></div>
+            </dl>
+            <a class="btn btn--light" href="#request">Обсудить условия</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Вопросы и ответы ============ -->
+    <section class="section section--light" id="faq">
+      <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,60 480,0 720,26 C960,52 1200,6 1440,30 L1440,0 L0,0 Z" fill="#F0E7D8"/></svg>
+      <div class="section__inner">
+        <p class="section__eyebrow section__eyebrow--dark">07 · Вопросы и ответы</p>
+        <h2 class="section__title">Что обычно спрашивают</h2>
+        <div class="faq__list">
+          <details class="faq__item">
+            <summary>Это настоящий жилой комплекс?</summary>
+            <p>Нет. Сайт демонстрационный: данные квартир, цены, сроки и адреса вымышлены и помечены как демо.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Как работает рассрочка?</summary>
+            <p>Первый взнос от 10%, остаток равными платежами до 60 месяцев без процентов. Посчитайте платёж ползунками в разделе «Рассрочка».</p>
+          </details>
+          <details class="faq__item">
+            <summary>Можно ли посмотреть квартиру вживую?</summary>
+            <p>Оставьте заявку — менеджер перезвонит и назначит просмотр. В демо-версии форма ничего не отправляет.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Что означают горящие окна на доме?</summary>
+            <p>Горящее окно — свободная квартира, тёмное — проданная. Фильтр по комнатам гасит неподходящие варианты.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Есть ли парковка и кладовые?</summary>
+            <p>Гостевая парковка на 24 места показана на схеме двора. Кладовые в демо-версии не предусмотрены.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Когда сдача дома?</summary>
+            <p>В демо-графике каркас завершается в декабре 2026 года. Реальные сроки уточняйте у застройщика — здесь они вымышлены.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Заявка ============ -->
+    <section class="section section--deep" id="request">
+      <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,60 480,0 720,26 C960,52 1200,6 1440,30 L1440,0 L0,0 Z" fill="#F5EEE3"/></svg>
+      <div class="section__inner">
+        <p class="section__eyebrow">08 · Заявка</p>
+        <h2 class="section__title">Записаться на просмотр</h2>
+        <div class="request__layout">
+          <form class="form" id="request-form" novalidate>
+            <div class="field">
+              <label class="field__label" for="f-name">Имя</label>
+              <input class="field__input" id="f-name" name="name" type="text"
+                     autocomplete="name" placeholder="Как к вам обращаться" aria-describedby="err-name">
+              <p class="field__error" id="err-name" hidden></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-phone">Телефон</label>
+              <input class="field__input" id="f-phone" name="phone" type="tel" inputmode="tel"
+                     autocomplete="tel" placeholder="+375 (29) 000-00-00" aria-describedby="err-phone">
+              <p class="field__error" id="err-phone" hidden></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-apt">Номер квартиры</label>
+              <input class="field__input" id="f-apt" name="apartment" type="number"
+                     min="1" max="72" step="1" inputmode="numeric" placeholder="1–72"
+                     aria-describedby="err-apt apt-hint">
+              <p class="field__hint" id="apt-hint">Подставится автоматически, если закрепить окно на доме</p>
+              <p class="field__error" id="err-apt" hidden></p>
+            </div>
+            <button class="btn btn--accent form__submit" type="submit">Отправить заявку</button>
+            <p class="section__note">Форма демонстрационная — данные никуда не отправляются.</p>
+          </form>
+          <div class="form-success" id="form-success" role="status" hidden>
+            <svg class="form-success__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="8" y="8" width="32" height="32" rx="4" fill="none" stroke="#CFB17E" stroke-width="3"/>
+              <path d="M16 25l6 6 11-13" fill="none" stroke="#CFB17E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="form-success__title" id="form-success-title">Заявка принята</h3>
+            <p class="form-success__text" id="form-success-text"></p>
+            <p class="section__note">Это демонстрационная форма: ничего не отправлено и не сохранено.</p>
+            <button class="btn btn--light" id="form-reset" type="button">Заполнить ещё раз</button>
+          </div>
+          <aside class="request__aside">
+            <h3 class="request__aside-title">Как это работает</h3>
+            <ol class="request__steps">
+              <li>Закрепите окно на доме — номер квартиры подставится в форму.</li>
+              <li>Оставьте имя и телефон — менеджер перезвонит и назначит просмотр.</li>
+              <li>Приезжайте в офис продаж: покажем двор, планы и посчитаем рассрочку.</li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Контакты ============ -->
+    <section class="section section--deep" id="contacts">
+      <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,60 480,0 720,26 C960,52 1200,6 1440,30 L1440,0 L0,0 Z" fill="#202D2A"/></svg>
+      <div class="section__inner">
+        <p class="section__eyebrow">09 · Контакты</p>
+        <h2 class="section__title">Офис продаж</h2>
+        <div class="contacts__layout">
+          <div class="contacts__info">
+            <p class="contacts__row"><span class="contacts__label">Адрес</span> Брест, ул. Примерная, 12 <span class="request__demo">(демо-адрес)</span></p>
+            <p class="contacts__row"><span class="contacts__label">Телефон</span> +375 (162) 00-00-00 <span class="request__demo">(демо-телефон)</span></p>
+            <p class="contacts__row"><span class="contacts__label">Часы</span> Ежедневно 9:00–20:00</p>
+            <p class="contacts__row"><span class="contacts__label">Как добраться</span> Остановка «Московская», 4 минуты пешком вдоль двора.</p>
+            <a class="btn btn--accent" href="#request">Записаться на просмотр</a>
+          </div>
+          <svg class="contacts__map" viewBox="0 0 320 220" role="img" aria-label="Схема проезда: офис продаж у остановки Московская">
+            <rect x="0" y="0" width="320" height="220" rx="14" fill="#1A2523"/>
+            <rect x="0" y="150" width="320" height="34" fill="#415E57"/>
+            <line x1="0" y1="167" x2="320" y2="167" stroke="#ECF0EF" stroke-width="2" stroke-dasharray="12 9" opacity="0.5"/>
+            <rect x="40" y="60" width="90" height="60" rx="4" fill="#263733"/>
+            <rect x="52" y="72" width="12" height="14" fill="#CFB17E" opacity="0.8"/>
+            <rect x="72" y="72" width="12" height="14" fill="#CFB17E" opacity="0.4"/>
+            <rect x="92" y="72" width="12" height="14" fill="#CFB17E" opacity="0.8"/>
+            <text x="85" y="140" text-anchor="middle" fill="#ECF0EF" font-size="12" font-family="Onest, sans-serif">ЖК «Огни»</text>
+            <rect x="210" y="120" width="46" height="22" rx="3" fill="#906F35"/>
+            <text x="233" y="135" text-anchor="middle" fill="#ECF0EF" font-size="10" font-family="Onest, sans-serif">офис</text>
+            <path d="M130 110 C170 110 190 128 210 130" fill="none" stroke="#CFB17E" stroke-width="2.5" stroke-dasharray="6 6"/>
+            <circle cx="233" cy="112" r="7" fill="#CEB07C"/>
+            <text x="250" y="196" fill="#ECF0EF" font-size="11" font-family="Onest, sans-serif" opacity="0.7">ост. «Московская»</text>
+            <rect x="240" y="186" width="0" height="0" fill="none"/>
+          </svg>
+        </div>
+        <p class="section__note">Адрес, телефон и схема демонстрационные</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Подвал ============ -->
+  <footer class="footer">
+    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,60 480,0 720,26 C960,52 1200,6 1440,30 L1440,0 L0,0 Z" fill="#1A2523"/></svg>
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a class="logo" href="#hero" aria-label="ЖК «Огни» — наверх">
+          <svg class="logo__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+            <rect x="7" y="7" width="10" height="10" rx="1" fill="#CFB17E"/>
+          </svg>
+          <span class="logo__text">Огни</span>
+        </a>
+        <p class="footer__tagline">Квартиры в Бресте, в которых горит ваш свет.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Разделы сайта в подвале">
+        <a href="#plans">Планировки</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#yard">Двор и район</a>
+        <a href="#progress">Ход стройки</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#installment">Рассрочка</a>
+        <a href="#faq">Вопросы и ответы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="footer__contacts">
+        <p>Брест, ул. Примерная, 12 <span class="request__demo">(демо)</span></p>
+        <p>+375 (162) 00-00-00 <span class="request__demo">(демо)</span></p>
+        <p>Ежедневно 9:00–20:00</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 ЖК «Огни». Сайт демонстрационный: цены, сроки, адреса и данные квартир не являются офертой.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="scene.js"></script>
+  <script>
+  (function () {
+    var list = document.getElementById('catalog-list'), more = document.getElementById('cat-more');
+    function update() { more.hidden = list.querySelectorAll('.cat-row').length <= 12; }
+    more.addEventListener('click', function () {
+      var all = list.classList.toggle('is-all');
+      more.setAttribute('aria-expanded', all);
+      more.textContent = all ? 'Свернуть список' : 'Показать все квартиры';
+    });
+    new MutationObserver(update).observe(list, { childList: true });
+    update();
+  })();
+  </script>
+</body>
+</html>
